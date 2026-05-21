@@ -746,7 +746,8 @@ select {
     transform 520ms ease;
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal:target {
   opacity: 1;
   transform: translateY(0);
 }
@@ -777,26 +778,95 @@ select {
 @media (max-width: 760px) {
   .page-shell {
     width: min(calc(100% - 20px), var(--max-width));
+    padding-bottom: 36px;
   }
 
   .site-header {
     position: static;
     flex-direction: column;
     align-items: flex-start;
+    gap: 18px;
+    margin-top: 10px;
+    padding: 18px;
     border-radius: 26px;
   }
 
   .site-nav {
-    gap: 12px 14px;
+    gap: 10px 14px;
   }
 
   .section {
-    padding: 24px;
+    margin-top: 18px;
+    padding: 22px;
     border-radius: 26px;
   }
 
+  .hero {
+    min-height: auto;
+    gap: 22px;
+    padding-top: 26px;
+  }
+
   h1 {
-    max-width: 10.5ch;
+    max-width: 11.5ch;
+    font-size: clamp(2.45rem, 12vw, 3.25rem);
+    letter-spacing: 0;
+  }
+
+  h2 {
+    max-width: none;
+    font-size: clamp(1.85rem, 9vw, 2.35rem);
+    letter-spacing: 0;
+  }
+
+  h3 {
+    font-size: 1.26rem;
+  }
+
+  .eyebrow,
+  .card-label {
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+    line-height: 1.55;
+  }
+
+  .section-head {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .hero-text {
+    margin-top: 14px;
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-card,
+  .feature-card,
+  .directory-card,
+  .tool-card,
+  .brew-card {
+    padding: 18px;
+  }
+
+  .hero-stats article,
+  .origin-card,
+  .process-card,
+  .roast-panel {
+    padding: 16px;
+  }
+
+  .mini-card {
+    min-height: auto;
+    padding: 16px;
   }
 
   .hero-stats,
@@ -810,11 +880,30 @@ select {
 
   .brew-selector {
     grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .content-grid,
+  .interactive-grid,
+  .stack,
+  .section-split,
+  .hero-panel,
+  .brew-layout {
+    gap: 14px;
+  }
+
+  .support-stack {
+    margin-top: 18px;
   }
 
   .brew-card-head,
   .site-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -308,8 +308,24 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((target) => revealObserver.observe(target));
 
+function revealHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const target = document.querySelector(window.location.hash);
+
+  if (target?.classList.contains("reveal")) {
+    target.classList.add("is-visible");
+    revealObserver.unobserve(target);
+  }
+}
+
+window.addEventListener("hashchange", revealHashTarget);
+revealHashTarget();
+
 const yearLabel = document.getElementById("current-year");
-yearLabel.textContent = `© ${new Date().getFullYear()} Koppi Atlas`;
+yearLabel.textContent = `\u00A9 ${new Date().getFullYear()} Koppi Atlas`;
 
 renderBrewMethod("v60");
 calculateRecipe();
